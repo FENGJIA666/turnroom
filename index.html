@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Check every angle of a rectangular furniture move through a straight corridor.">
+<title>TurnRoom · Furniture clearance planner</title>
+<style>:root{--ink:#172d26;--paper:#f7f6ee;--line:#cbcec0;--dim:#465b4e;--rust:#923a23;--green:#254d3e;--serif:"Instrument Serif","Iowan Old Style",Georgia,serif;--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 var(--sans)}header{border-bottom:1px solid var(--line)}.bar,main{max-width:1160px;margin:auto;padding:0 32px}.bar,nav,.intro,.drawing-title,.legend,.timeline-head,.play-buttons,.frames-top{display:flex;align-items:center}.bar{height:66px;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:750;letter-spacing:-1px;font-size:24px;text-decoration:none}.brandmark{background:var(--ink);color:#edebcf;width:31px;height:32px;text-align:center;line-height:31px;border-radius:5px;font-size:30px}a{color:inherit}nav{gap:12px}nav a{text-underline-offset:4px}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid #aeb5a6;background:#fffefa;border-radius:5px;min-height:38px;padding:7px 13px}button:hover,select:hover{background:#e9ede1}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #367967;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font:normal clamp(48px,6.3vw,82px)/.98 var(--serif);letter-spacing:-.058em}h2{font:normal 29px/1.12 var(--serif);letter-spacing:-.04em}h3{font:650 15px var(--sans)}.intro{justify-content:space-between;gap:24px;margin:39px 0 25px}.intro p,.frames p,footer p{color:var(--dim)}.intro p{margin-top:10px}.example{min-width:170px;font-size:12px;color:var(--dim)}select{display:block;margin-top:4px;width:100%;font-size:14px}#notice:not(:empty){border-left:3px solid var(--rust);padding:6px 12px;margin-bottom:12px;background:#f5e9d9}.workspace{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(240px,.88fr);gap:16px}.drawing,aside>section,.frames{border:1px solid var(--line);border-radius:9px;background:#fffef8;overflow:hidden}.drawing{display:flex;flex-direction:column}.drawing-title,.legend,.timeline-head,.frames-top{justify-content:space-between}.drawing-title{padding:17px 20px;border-bottom:1px solid var(--line)}.mono,#progress-text,#pose-readout{font:12px var(--mono);color:var(--dim)}.mono{letter-spacing:.09em}.legend{gap:16px;justify-content:flex-start;font-size:12px;padding:10px 18px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:14px;height:9px;display:inline-block}.live{border:1.5px solid #9d562f;background:#efbf85}.ghost{border:1.5px dashed var(--dim)}#pose-readout{margin-left:auto}#board{touch-action:none;background:#eeefe4;display:block;width:100%;height:auto;flex:1;min-height:185px}.timeline{padding:15px 20px 17px;border-top:1px solid var(--line)}#progress{width:100%;height:23px;accent-color:var(--green);margin:5px 0}.play-buttons{gap:8px;flex-wrap:wrap}.play-buttons button{font-size:13px}.primary,.primary:hover{background:var(--green);color:white;border-color:var(--green)}aside{display:grid;grid-template-rows:auto 1fr;gap:12px}.verdict,.dimensions{padding:19px 20px}.verdict{background:#203e34;color:#fff9e8}.state{font:600 13px var(--sans);display:flex;align-items:center;gap:8px}.state:before{content:'';width:10px;height:10px;border-radius:50%;background:#e8a37a}.verdict[data-state=clear] .state:before{background:#bbd999}.verdict[data-state=contact] .state:before{background:#f2cd73}.number{display:flex;align-items:baseline;gap:8px;margin-top:12px}.number strong{font:normal clamp(36px,4vw,58px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.045em}.number span{font:14px var(--mono);color:#d7e1c8}.verdict p{font-size:13px}.small-rule{border-top:1px solid #567362;margin:13px 0}.dimensions h2{margin-bottom:12px}.dimensions label{display:block;font-size:12px;color:var(--dim)}.unit{float:right;font:11px var(--mono)}.fieldpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}input[type=number]{width:100%;border:1px solid #abb3a1;border-radius:4px;min-height:36px;background:#fbfbf4;margin-top:3px;padding:5px 8px;font:15px var(--mono)}input[aria-invalid=true]{border:2px solid var(--rust)}.frames{margin-top:16px;padding:18px 20px}.frames-top{gap:12px}.frames-top p{margin-top:4px;font-size:13px}.frames-top button{white-space:nowrap}table{width:100%;border-collapse:collapse;margin-top:14px;table-layout:fixed}th,td{text-align:left;padding:5px 9px 5px 0;font-size:13px}th{color:var(--dim);font-size:12px;font-weight:500;border-bottom:1px solid var(--line)}th:first-child{width:65px}th:last-child{width:45px}td button{min-height:34px;padding:4px 8px}footer{display:flex;gap:15px;margin:22px 0 36px;align-items:baseline}footer strong{white-space:nowrap;font-size:13px}footer p{font-size:13px}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:760px){.bar,main{padding:0 15px}.workspace{grid-template-columns:1fr}.intro{margin:26px 0 18px;align-items:flex-start}.example{min-width:124px}aside{grid-template-columns:1fr 1.1fr;grid-template-rows:auto}.drawing-title,.timeline,.frames,.dimensions,.verdict{padding:14px}.bar{height:59px}nav{gap:7px}nav a,nav button{font-size:12px}nav button{padding:5px 8px}.legend{padding:8px 12px}.number strong{font-size:43px}}
+@media(max-width:500px){.bar{flex-wrap:wrap;height:auto;gap:8px;padding-top:10px;padding-bottom:10px}.brand{font-size:20px;gap:6px}.brandmark{height:27px;width:27px;line-height:27px;font-size:25px}nav{gap:6px}nav a{font-size:11px}nav button{padding:5px 7px;min-height:32px}.intro{flex-wrap:wrap;gap:8px}.intro p{font-size:14px}.example{display:flex;gap:9px;align-items:center}.example select{width:auto;margin:0;min-height:32px}.workspace{gap:10px}aside{grid-template-columns:1fr}.fieldpair{margin-bottom:7px}.frames-top{align-items:flex-start}.frames-top p{max-width:23ch}.frames{padding:12px}.legend{gap:8px}.play-buttons{gap:5px}.play-buttons button{padding:6px 8px}th,td{padding-right:4px}th:first-child{width:47px}th:last-child{width:34px}td input[type=number]{font-size:13px;padding:3px 4px}footer{display:block}footer p{margin-top:4px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="./index.html" aria-label="TurnRoom home"><span class="brandmark" aria-hidden="true">↱</span>TurnRoom</a>
+<nav aria-label="Project tools"><a href="./walkthrough.html">Walkthrough <span aria-hidden="true">↗</span></a><button id="import">Import</button><button id="export">Export plan <span aria-hidden="true">↓</span></button></nav>
+<input id="file" type="file" accept=".json,application/json" hidden>
+</div></header>
+<main>
+<div class="intro"><div><h1>Will it turn?</h1><p>Check a furniture move through a straight corridor, angle by angle.</p></div>
+<label class="example">Example<select id="example"><option value="turn">Quarter turn</option><option value="carry">Straight carry</option><option value="offset">Off-centre carry</option><option value="custom" disabled>Custom plan</option></select></label></div>
+<div id="notice" role="status"></div>
+<div class="workspace"><section class="drawing" aria-labelledby="plan-title">
+<div class="drawing-title"><h2 id="plan-title">Floor plan</h2><span class="mono">TOP VIEW · CM</span></div>
+<svg id="board" viewBox="0 0 750 340" role="img" aria-labelledby="diagramTitle diagramDesc"><title id="diagramTitle">Furniture orientation and corridor walls</title><desc id="diagramDesc"></desc>
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c2c4b7"/></pattern><pattern id="wall" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><line x1="0" x2="0" y1="0" y2="8" stroke="#657365" stroke-width="2"/></pattern></defs>
+<g id="scene"></g></svg>
+<div class="legend"><span><i class="live"></i>Current pose</span><span><i class="ghost"></i>Keyframes</span><span id="pose-readout"></span></div>
+<div class="timeline"><div class="timeline-head"><h3>Route playback</h3><output id="progress-text" for="progress"></output></div>
+<input id="progress" type="range" min="0" max="10000" step="1" aria-label="Route progress">
+<div class="play-buttons"><button id="play" class="primary">▶ &nbsp;Play route</button><button id="contact">First contact</button><button id="worst">Worst moment</button></div></div>
+</section>
+<aside><section class="verdict" aria-live="polite"><div id="state" class="state"></div><div class="number"><strong id="clearance"></strong><span>cm</span></div><p id="metric-label"></p><div class="small-rule"></div><p id="result-detail"></p></section>
+<section class="dimensions"><h2>Dimensions</h2><div class="fieldpair"><label>Furniture length<input id="length" type="number" step="any" min="0" max="10000"></label><label>Furniture width<input id="width" type="number" step="any" min="0" max="10000"></label></div><label>Corridor width<span class="unit">cm</span><input id="corridor" type="number" step="any" min="0" max="10000"></label></section></aside>
+</div>
+<section class="frames"><div class="frames-top"><div><h2>Keyframes</h2><p>Drag the white dots to move a pose, or edit its centre and angle below.</p></div><button id="add">+ Add pose</button></div>
+<div class="tablewrap"><table><thead><tr><th>Pose</th><th>Along hall (cm)</th><th>Offset (cm)</th><th>Rotation (°)</th><th><span class="sr">Remove pose</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer><strong>Model limits</strong><p>A rigid rectangle, two parallel walls and an open-ended corridor. Each segment uses linear movement and the shortest turn. Clearances describe this floor plan. Height, doorways, tilt, handles and space for hands require separate measurements.</p></footer>
+</main><script>'use strict';
+// All linear dimensions are centimetres. Positive clearance is free space
+// between the footprint and its nearer wall. The corridor is open along x.
+const CONTACT_EPSILON_CM = 1e-9;
+const RAD = Math.PI / 180;
+
+function finite(value, name, lower, upper, excludeLower = false) {
+  if (!Number.isFinite(value) || value > upper || value < lower || (excludeLower && value === lower)) {
+    const range = excludeLower ? `greater than ${lower} and at most ${upper}` : `between ${lower} and ${upper}`;
+    throw new Error(`${name} must be a finite number ${range}.`);
+  }
+  return value;
+}
+
+function normalizeAngle(angle) {
+  const remainder = angle % 360;
+  return (remainder < 0 ? (remainder + 360) % 360 : remainder) || 0;
+}
+
+function readPose(pose, name) {
+  return {
+    x: finite(pose?.x, `${name} x`, -1e6, 1e6),
+    y: finite(pose?.y, `${name} y`, -1e6, 1e6),
+    angle: normalizeAngle(finite(pose?.angle, `${name} angle`, -36000, 36000))
+  };
+}
+
+function validatePlan(input) {
+  if (input?.version !== 1) throw new Error('This file must be a version 1 TurnRoom plan.');
+  const corridorWidth = finite(input.corridorWidth, 'Corridor width', 0, 10000, true);
+  const length = finite(input.furniture?.length, 'Furniture length', 0, 10000, true);
+  const width = finite(input.furniture?.width, 'Furniture width', 0, 10000, true);
+  if (!Array.isArray(input.keyframes) || input.keyframes.length < 1 || input.keyframes.length > 128) {
+    throw new Error('Use between 1 and 128 keyframes.');
+  }
+  return {
+    version: 1,
+    corridorWidth,
+    furniture: { length, width },
+    keyframes: Array.from(input.keyframes, (pose, i) => readPose(pose, `Keyframe ${i + 1}`))
+  };
+}
+
+function parsePlan(jsonText) {
+  if (typeof jsonText !== 'string') throw new Error('The plan must contain JSON text.');
+  let data;
+  try {
+    data = JSON.parse(jsonText);
+  } catch {
+    throw new Error('This file could not be read as JSON.');
+  }
+  return validatePlan(data);
+}
+
+function serializePlan(plan) {
+  return JSON.stringify(validatePlan(plan), null, 2);
+}
+
+function shortestTurn(start, end) {
+  const delta = end - start;
+  if (delta <= -180) return delta + 360;
+  return delta > 180 ? delta - 360 : delta;
+}
+
+function interpolate(start, end, turn, t) {
+  if (t === 0) return { ...start };
+  if (t === 1) return { ...end };
+  return {
+    x: start.x + (end.x - start.x) * t,
+    y: start.y + (end.y - start.y) * t,
+    angle: normalizeAngle(start.angle + turn * t)
+  };
+}
+
+function poseAt(input, progress) {
+  const { keyframes } = validatePlan(input);
+  finite(progress, 'Route progress', 0, 1);
+  if (keyframes.length === 1 || progress === 1) return { ...keyframes.at(-1) };
+  const position = progress * (keyframes.length - 1);
+  const segment = Math.floor(position);
+  const start = keyframes[segment];
+  const end = keyframes[segment + 1];
+  return interpolate(start, end, shortestTurn(start.angle, end.angle), position - segment);
+}
+
+function halfSpan(furniture, radians) {
+  return (furniture.length * Math.abs(Math.sin(radians)) + furniture.width * Math.abs(Math.cos(radians))) / 2;
+}
+
+function clearance(plan, pose) {
+  return plan.corridorWidth / 2 - halfSpan(plan.furniture, pose.angle * RAD) - Math.abs(pose.y);
+}
+
+function clearanceAt(input, pose) {
+  return clearance(validatePlan(input), readPose(pose, 'Pose'));
+}
+
+// The support of the rotating rectangle is smooth between quadrant boundaries.
+// On one such interval, each wall's signed clearance has second derivative
+// angularSpeed² × halfSpan >= 0, so its derivative is monotone increasing.
+function quadrantCuts(angle, turn) {
+  const cuts = [0, 1];
+  if (turn === 0) return cuts;
+  const end = angle + turn;
+  for (let q = Math.floor(Math.min(angle, end) / 90) + 1; q * 90 < Math.max(angle, end); q++) {
+    cuts.push((q * 90 - angle) / turn);
+  }
+  return cuts.sort((a, b) => a - b);
+}
+
+// Returns the first position satisfying a monotone predicate with a false
+// lower bound and true upper bound, to floating-point precision.
+function bisect(left, right, predicate) {
+  for (let i = 0; i < 56; i++) {
+    const mid = (left + right) / 2;
+    if (mid === left || mid === right) break;
+    if (predicate(mid)) right = mid;
+    else left = mid;
+  }
+  return right;
+}
+
+function minimumTime(left, right, slope) {
+  if (slope(left) >= 0) return left;
+  if (slope(right) <= 0) return right;
+  return bisect(left, right, t => slope(t) >= 0);
+}
+
+function firstWallContact(left, minimum, gap, roundoff) {
+  if (gap(left) <= roundoff) return left;
+  const lowest = gap(minimum);
+  if (lowest > roundoff) return null;
+  // A tangent may reach zero at just one instant.
+  if (lowest >= -roundoff) return minimum;
+  return bisect(left, minimum, t => gap(t) <= 0);
+}
+
+function analyzePlan(input) {
+  const plan = validatePlan(input);
+  const { keyframes, corridorWidth, furniture } = plan;
+  const first = keyframes[0];
+  const initial = { progress: 0, pose: { ...first }, clearance: clearance(plan, first) };
+  let worst = initial;
+  let firstContact = initial.clearance <= 0 ? initial : null;
+  const segmentCount = keyframes.length - 1;
+
+  for (let i = 0; i < segmentCount; i++) {
+    const start = keyframes[i];
+    const end = keyframes[i + 1];
+    const turn = shortestTurn(start.angle, end.angle);
+    const speed = turn * RAD;
+    const dy = end.y - start.y;
+    const cuts = quadrantCuts(start.angle, turn);
+    const radians = t => (start.angle + turn * t) * RAD;
+    function event(t) {
+      const pose = interpolate(start, end, turn, t);
+      return { progress: (i + t) / segmentCount, pose, clearance: clearance(plan, pose) };
+    }
+
+    for (let j = 1; j < cuts.length; j++) {
+      const left = cuts[j - 1];
+      const right = cuts[j];
+      const midpointAngle = radians((left + right) / 2);
+      const signedLength = Math.sign(Math.sin(midpointAngle)) * furniture.length;
+      const signedWidth = Math.sign(Math.cos(midpointAngle)) * furniture.width;
+      for (const side of [-1, 1]) {
+        const gap = t => corridorWidth / 2 - halfSpan(furniture, radians(t)) + side * (start.y + dy * t);
+        const slope = t => side * dy - speed / 2 *
+          (signedLength * Math.cos(radians(t)) - signedWidth * Math.sin(radians(t)));
+        const minimum = minimumTime(left, right, slope);
+        const candidate = event(minimum);
+        if (candidate.clearance < worst.clearance) worst = candidate;
+        if (firstContact && firstContact.progress <= (i + left) / segmentCount) continue;
+        // Trigonometric round-off can leave an exact diagonal tangency a few ulps above zero.
+        const roundoff = 8 * Number.EPSILON * Math.max(corridorWidth, furniture.length, furniture.width, Math.abs(start.y), Math.abs(end.y));
+        const touching = firstWallContact(left, minimum, gap, roundoff);
+        if (touching !== null) {
+          const contact = event(touching);
+          if (!firstContact || contact.progress < firstContact.progress) firstContact = contact;
+        }
+      }
+    }
+  }
+  let status = 'clear';
+  if (worst.clearance < -CONTACT_EPSILON_CM) status = 'blocked';
+  else if (worst.clearance <= CONTACT_EPSILON_CM) status = 'contact';
+  // A strictly positive gap within the tolerance is reported at closest approach.
+  if (status === 'contact' && firstContact === null) firstContact = worst;
+  return { status, minClearance: worst.clearance, worst, firstContact };
+}
+
+const byId = id => document.getElementById(id);
+const examples = {
+  turn: {version:1, corridorWidth:110, furniture:{length:100,width:60}, keyframes:[{x:-55,y:0,angle:0},{x:55,y:0,angle:90}]},
+  carry: {version:1, corridorWidth:90, furniture:{length:200,width:80}, keyframes:[{x:-70,y:0,angle:0},{x:70,y:0,angle:0}]},
+  offset: {version:1, corridorWidth:90, furniture:{length:200,width:80}, keyframes:[{x:-70,y:0,angle:0},{x:70,y:8,angle:0}]}
+};
+let plan = validatePlan(examples.turn);
+let report = analyzePlan(plan);
+let progress = report.worst.progress;
+let animation = 0;
+let importTicket = 0;
+let boardTransform = null;
+let drag = null;
+const format = (n, digits=2) => new Intl.NumberFormat('en', { maximumFractionDigits:digits }).format(n);
+const smallDistance = n => n > 0 && n < 0.005 ? '<0.01' : format(n);
+const poseTime = i => i / Math.max(1, plan.keyframes.length - 1);
+const notice = message => { byId('notice').textContent = message; };
+
+function stopPlayback() {
+  cancelAnimationFrame(animation);
+  animation = 0;
+  byId('play').textContent = '▶  Play route';
+}
+function drawPlan(pose) {
+  const {corridorWidth, furniture, keyframes} = plan;
+  const halfDiagonal = Math.hypot(furniture.length, furniture.width) / 2;
+  const minX = Math.min(...keyframes.map(p => p.x)) - halfDiagonal;
+  const maxX = Math.max(...keyframes.map(p => p.x)) + halfDiagonal;
+  const halfY = Math.max(corridorWidth / 2, ...keyframes.map(p => Math.abs(p.y) + halfDiagonal));
+  const scale = Math.min(570 / Math.max(maxX - minX, 0.001), 120 / Math.max(halfY, 0.001));
+  // Freeze the viewport while dragging a pose so the pointer stays attached to it.
+  const transform = drag?.transform || {scale, middle:(minX + maxX) / 2};
+  boardTransform = transform;
+  const s = transform.scale;
+  const X = x => 346 + (x - transform.middle) * s;
+  const Y = y => 162 - y * s;
+  const top = Y(corridorWidth / 2), bottom = Y(-corridorWidth / 2);
+  const length = furniture.length * s, width = furniture.width * s;
+  function shape(p, live, index) {
+    const label = live ? '' : ' data-frame="' + index + '"';
+    const fill = live ? '#eabd83' : '#d7ddce';
+    const stroke = live ? '#6b3e27' : '#526a58';
+    const padding = Math.min(length, width) * 0.09;
+    const detail = live ? '<rect x="' + (-length/2+padding) + '" y="' + (-width/2+padding) + '" width="' + (length-2*padding) + '" height="' + (width-2*padding) + '" fill="none" stroke="#ad794c"/><path d="M 0 ' + (-width/2+padding) + 'v ' + (width-2*padding) + '" stroke="#ad794c"/><circle r="3" fill="#603921"/>' : '';
+    return '<g transform="translate(' + X(p.x) + ' ' + Y(p.y) + ') rotate(' + (-p.angle) + ')"' + label + '><rect x="' + (-length/2) + '" y="' + (-width/2) + '" width="' + length + '" height="' + width + '" fill="' + fill + '" fill-opacity="' + (live ? '.94' : '.24') + '" stroke="' + stroke + '" stroke-width="2" ' + (live ? '' : 'stroke-dasharray="7 5"') + '/>' + detail + '</g>';
+  }
+  const path = keyframes.map(p => X(p.x)+','+Y(p.y)).join(' ');
+  const shapes = keyframes.map((p,i) => shape(p,false,i)).join('');
+  const handles = keyframes.map(p => '<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="4.5" fill="#fffef8" stroke="#3f5745" stroke-width="2"/>').join('');
+  // Crosshairs mark the vertices which reach or pass a wall in the visible pose.
+  const points = [];
+  const angle = pose.angle * Math.PI / 180;
+  for (const along of [-furniture.length/2, furniture.length/2]) {
+    for (const across of [-furniture.width/2, furniture.width/2]) {
+      const x = pose.x + along*Math.cos(angle) - across*Math.sin(angle);
+      const y = pose.y + along*Math.sin(angle) + across*Math.cos(angle);
+      if (Math.abs(y) >= corridorWidth/2 - CONTACT_EPSILON_CM) {
+        points.push('<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="5" fill="#a73826" stroke="#fff8e6" stroke-width="2"/>');
+      }
+    }
+  }
+  byId('scene').innerHTML =
+    '<rect width="750" height="340" fill="url(#grid)"/>' +
+    '<path d="M 0 ' + (top-11) + ' H 750 V '+top+' H 0 Z M 0 '+bottom+' H 750 V '+(bottom+11)+' H 0 Z" fill="url(#wall)"/>' +
+    '<path d="M 0 '+top+' H 750 M 0 '+bottom+' H 750" stroke="#46594a" stroke-width="2"/>' +
+    '<path d="M 0 162 H 750" stroke="#a7ae9a" stroke-dasharray="3 7"/>' +
+    '<polyline points="'+path+'" stroke="#627a64" stroke-width="2" fill="none" stroke-dasharray="5 5"/>' +
+    shapes + shape(pose,true) + points.join('') + handles +
+    '<g stroke="#4d6051" fill="none"><path d="M 695 '+top+' V '+bottom+' M 689 '+top+' h 12 M 689 '+bottom+' h 12"/></g>' +
+    '<text transform="translate(710 162) rotate(-90)" text-anchor="middle" font-family="monospace" font-size="13" fill="#304337" stroke="#eeefe4" paint-order="stroke" stroke-width="4">'+format(corridorWidth)+' cm</text>';
+  byId('diagramDesc').textContent = 'Corridor '+format(corridorWidth)+' cm wide. Furniture angle '+format(pose.angle)+' degrees. Nearest wall: '+describeGap(clearanceAt(plan,pose))+'.';
+}
+function describeGap(value) {
+  if (Math.abs(value) <= CONTACT_EPSILON_CM) return '≈0 cm gap';
+  return smallDistance(Math.abs(value))+' cm '+(value < 0 ? 'overlap' : 'gap');
+}
+function showProgress(t) {
+  progress = Math.min(1, Math.max(0,t));
+  const pose = poseAt(plan,progress);
+  drawPlan(pose);
+  byId('progress').value = Math.round(progress*10000);
+  byId('progress-text').textContent = format(progress*100,1)+'%';
+  byId('pose-readout').textContent = format(pose.angle,1)+'° · '+describeGap(clearanceAt(plan,pose));
+}
+function updateVerdict() {
+  const blocked = report.status === 'blocked';
+  const near = report.status === 'contact';
+  byId('state').textContent = blocked ? 'Route blocked' : near ? 'Wall contact' : 'Route clears';
+  document.querySelector('.verdict').dataset.state = report.status;
+  byId('clearance').textContent = near ? '≈0' : smallDistance(Math.abs(report.minClearance));
+  byId('metric-label').textContent = blocked ? 'Maximum wall overlap' : 'Minimum wall clearance';
+  byId('result-detail').textContent = (blocked ? 'Deepest overlap at ' : 'Closest approach at ') +
+    format(report.worst.pose.angle,2)+'°, '+format(report.worst.progress*100,1)+'% through this route.';
+  byId('contact').disabled = !report.firstContact;
+  byId('contact').textContent = near && report.minClearance > 0 ? 'Closest approach' : 'First contact';
+  byId('play').disabled = plan.keyframes.length === 1;
+}
+function drawRows() {
+  byId('rows').replaceChildren();
+  plan.keyframes.forEach((p,i) => {
+    const tr = document.createElement('tr');
+    const go = document.createElement('button');
+    go.textContent = String(i+1).padStart(2,'0');
+    go.setAttribute('aria-label','Inspect pose '+(i+1));
+    go.onclick = () => { stopPlayback(); showProgress(poseTime(i)); };
+    tr.insertCell().append(go);
+    for (const [key,name] of [['x','Along hall'],['y','Offset'],['angle','Rotation']]) {
+      const input = document.createElement('input');
+      input.type = 'number'; input.step = 'any'; input.value = p[key];
+      input.setAttribute('aria-label',name+' for pose '+(i+1));
+      input.onchange = () => {
+        editPlan(next => { next.keyframes[i][key] = input.valueAsNumber; },poseTime(i));
+        input.value = plan.keyframes[i][key];
+      };
+      tr.insertCell().append(input);
+    }
+    const remove = document.createElement('button');
+    remove.textContent = '×'; remove.setAttribute('aria-label','Remove pose '+(i+1));
+    remove.disabled = plan.keyframes.length <= 1;
+    remove.onclick = () => { editPlan(next => next.keyframes.splice(i,1),0); drawRows(); };
+    tr.insertCell().append(remove); byId('rows').append(tr);
+  });
+  byId('add').disabled = plan.keyframes.length >= 128;
+}
+function syncDimensions() {
+  byId('length').value = plan.furniture.length; byId('width').value = plan.furniture.width;
+  byId('corridor').value = plan.corridorWidth;
+}
+function acceptPlan(next, name, at) {
+  const clean = validatePlan(next);
+  const result = analyzePlan(clean);
+  stopPlayback(); importTicket++;
+  plan = clean; report = result;
+  byId('example').value = name;
+  updateVerdict(); showProgress(at ?? report.worst.progress);
+}
+function editPlan(mutate, at) {
+  const next = structuredClone(plan);
+  mutate(next);
+  try { acceptPlan(next,'custom',at); notice(''); }
+  catch (e) { notice(e.message + ' Previous value restored.'); }
+}
+for (const id of ['length','width','corridor']) {
+  byId(id).onchange = () => {
+    const value = byId(id).valueAsNumber;
+    editPlan(next => { if (id==='corridor') next.corridorWidth=value; else next.furniture[id]=value; });
+    syncDimensions();
+  };
+}
+byId('example').onchange = () => {
+  acceptPlan(examples[byId('example').value],byId('example').value);
+  syncDimensions(); drawRows(); notice('');
+};
+byId('add').onclick = () => {
+  editPlan(next => next.keyframes.push({...next.keyframes.at(-1)}),1); drawRows();
+  byId('rows').lastElementChild.querySelector('input').focus();
+};
+byId('progress').oninput = () => { stopPlayback(); showProgress(+byId('progress').value / 10000); };
+byId('contact').onclick = () => { stopPlayback(); if(report.firstContact) showProgress(report.firstContact.progress); };
+byId('worst').onclick = () => { stopPlayback(); showProgress(report.worst.progress); };
+byId('play').onclick = () => {
+  if(animation) { stopPlayback(); return; }
+  const start = performance.now(); byId('play').textContent = 'Ⅱ  Pause';
+  function tick(now) {
+    showProgress((now-start)/4500);
+    if(progress < 1) animation = requestAnimationFrame(tick);
+    else stopPlayback();
+  }
+  animation = requestAnimationFrame(tick);
+};
+byId('export').onclick = () => {
+  const url = URL.createObjectURL(new Blob([serializePlan(plan)],{type:'application/json'}));
+  const link=document.createElement('a'); link.href=url; link.download='turnroom-plan.json'; link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000); notice('Plan exported as JSON.');
+};
+byId('import').onclick = () => byId('file').click();
+byId('file').onchange = async () => {
+  const file = byId('file').files[0]; byId('file').value='';
+  if(!file) return;
+  const ticket = ++importTicket;
+  try {
+    if(file.size > 262144) throw Error('Choose a JSON plan under 256 KiB.');
+    const restored = parsePlan(await file.text()); if(ticket !== importTicket) return;
+    acceptPlan(restored,'custom'); syncDimensions(); drawRows(); notice('Imported '+plan.keyframes.length+' poses.');
+  } catch(e) { if(ticket === importTicket) notice(e.message+' The current plan is still open.'); }
+};
+// Select the nearest keyframe centre and translate it using the plan's coordinates.
+const board = byId('board');
+function boardPoint(e) {
+  return new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse());
+}
+board.onpointerdown = e => {
+  if(e.button !== 0) return;
+  const pos=boardPoint(e), tr=boardTransform;
+  let nearest=-1, distance=18;
+  plan.keyframes.forEach((p,i) => {
+    const d=Math.hypot(346+(p.x-tr.middle)*tr.scale-pos.x,162-p.y*tr.scale-pos.y);
+    if(d<distance){nearest=i;distance=d;}
+  });
+  if(nearest<0) return;
+  stopPlayback(); drag={i:nearest,transform:tr,start:pos,original:{...plan.keyframes[nearest]}};
+  board.setPointerCapture(e.pointerId); showProgress(poseTime(nearest));
+};
+board.onpointermove = e => {
+  if(!drag || !board.hasPointerCapture(e.pointerId)) return;
+  const pos=boardPoint(e), {i,transform,start,original}=drag;
+  const clamp=n=>Math.min(1e6,Math.max(-1e6,Math.round(n*10)/10));
+  editPlan(next=>{ next.keyframes[i].x=clamp(original.x+(pos.x-start.x)/transform.scale);
+    next.keyframes[i].y=clamp(original.y-(pos.y-start.y)/transform.scale); },poseTime(i));
+  drawRows();
+};
+board.onlostpointercapture = () => {drag=null;showProgress(progress);};
+syncDimensions(); drawRows(); updateVerdict(); showProgress(progress);
+</script>
+</body></html>
